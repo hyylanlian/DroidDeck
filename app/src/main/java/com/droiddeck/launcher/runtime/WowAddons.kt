@@ -55,6 +55,12 @@ object WowAddons {
     private val SUFFIX = Regex("[-_](standard|mainline|classic|vanilla|tbc|bcc|wrath|wotlkc|cata|mists|forever)$", RegexOption.IGNORE_CASE)
 
     fun targets(game: Library.SteamGame): List<Target> {
+// DD-WOW addons-target
+        if (game.source == Store.WOWINFINITE.id) {
+            val folder = game.gameFiles ?: return emptyList()
+            val addOns = File(folder, "${com.droiddeck.launcher.wow.WoWClientDownloader.FLAVOR_DIR}/Interface/AddOns")
+            return listOf(Target(com.droiddeck.launcher.wow.WoWClientDownloader.FLAVOR_DIR, addOns)).filter { it.addOns.isDirectory }
+        }
         if (game.source != Store.BATTLENET.id) return emptyList()
         val title = game.storeId?.let(BattleNet::title) ?: return emptyList()
         if (title.flavor == null) return emptyList()

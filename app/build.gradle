@@ -81,7 +81,8 @@ def prTitle = providers.environmentVariable('DROIDDECK_PR_TITLE').getOrNull() ?:
 def buildBranch = providers.environmentVariable('GITHUB_HEAD_REF').getOrNull()?.trim()
     ?: gitValue(['branch', '--show-current']) ?: ''
 def escapeJava = { String value -> value.replace('\\', '\\\\').replace('"', '\\"').replace('\n', ' ').replace('\r', ' ') }
-def ciBuild = providers.environmentVariable('GITHUB_ACTIONS').getOrNull() == 'true'
+// DD-WOW bare-clone-build
+def ciBuild = providers.environmentVariable('GITHUB_ACTIONS').getOrNull() == 'true' && !project.hasProperty('wowBareClone')
 def releaseSigner = rootProject.file('keystore/release-signer.sha256').text.trim()
 def commitTime = (gitValue(['show', '-s', '--format=%ct', '--end-of-options', sourceCommit]) ?: '0').with { it.isLong() ? it : '0' }
 def desktopKde = rootProject.file('tools/desktop-kde/release.env').readLines()
@@ -132,8 +133,8 @@ android {
         applicationId "com.droiddeck.launcher"
         minSdkVersion 26
         targetSdkVersion 34
-        versionCode 20
-        versionName "0.7.11"
+        versionCode 1020
+        versionName "0.7.11-wow"
         buildConfigField "String", "BUILD_LABEL", "\"${escapedBuildLabel}\""
         buildConfigField "String", "SOURCE_COMMIT", "\"${sourceCommit}\""
         buildConfigField "int", "PR_NUMBER", "${prNumber}"

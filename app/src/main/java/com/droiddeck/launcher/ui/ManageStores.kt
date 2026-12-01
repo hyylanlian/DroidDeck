@@ -160,6 +160,8 @@ internal enum class StoreAccount { SIGNED_IN, SIGNED_OUT, EXPIRED, NEEDS_KEY }
 internal fun storeAccount(store: Store): StoreAccount = when {
     StoresState.isSignedIn(store) && StoresState.expired[store] == true -> StoreAccount.EXPIRED
     StoresState.isSignedIn(store) -> StoreAccount.SIGNED_IN
+    store == Store.WOWINFINITE -> StoreAccount.SIGNED_IN
+// DD-WOW manage-account
     store == Store.ITCH -> StoreAccount.NEEDS_KEY
     else -> StoreAccount.SIGNED_OUT
 }

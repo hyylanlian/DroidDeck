@@ -36,6 +36,8 @@ internal fun sourceColours(source: String): SourceColours = when (source) {
     Store.ITCH.id -> SourceColours(Color(0xFF3A1A1E), Color(0xFFFFB3B3), Color(0xFFFF5C5C))
     Store.GAMEJOLT.id -> SourceColours(Color(0xFF232E00), Color(0xFFE3FF66), Color(0xFFCCFF00))
     Store.BATTLENET.id -> SourceColours(Color(0xFF0A2440), Color(0xFF9DD1FF), Color(0xFF148EFF))
+    Store.WOWINFINITE.id -> SourceColours(Color(0xFF241A08), Color(0xFFFFD37A), Color(0xFFFF9E1A))
+// DD-WOW chip-colours
     Store.UBISOFT.id -> SourceColours(Color(0xFF0B1E44), Color(0xFFA8C6FF), Color(0xFF2E7DFF))
     Store.EA.id -> SourceColours(Color(0xFF3A0E12), Color(0xFFFF9A9A), Color(0xFFFF4747))
     Store.ROCKSTAR.id -> SourceColours(Color(0xFF3A2A06), Color(0xFFFFD780), Color(0xFFFCAF17))
@@ -56,6 +58,8 @@ internal fun sourceLabel(source: String): String = when (source) {
     Store.ITCH.id -> Store.ITCH.label
     Store.GAMEJOLT.id -> Store.GAMEJOLT.label
     Store.BATTLENET.id -> Store.BATTLENET.label
+    Store.WOWINFINITE.id -> Store.WOWINFINITE.label
+// DD-WOW chip-label
     Store.UBISOFT.id -> Store.UBISOFT.shortLabel
     Store.EA.id -> Store.EA.label
     Store.ROCKSTAR.id -> Store.ROCKSTAR.shortLabel

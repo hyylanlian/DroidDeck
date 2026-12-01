@@ -328,6 +328,8 @@ internal fun StoresPage(s: FrontEndState, a: FrontEndActions, modifier: Modifier
                                     androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().height(3.dp))
                                 }
                                 !k.signedIn -> Box(Modifier.fillMaxWidth().verticalScroll(scroll).padding(top = 4.dp, bottom = 16.dp)) { SignInCard(st, viewportH - 20.dp) }
+                                st == Store.WOWINFINITE -> com.droiddeck.launcher.wow.WoWInfinitePage(s, a, Modifier.fillMaxSize())
+// DD-WOW store-page
                                 else -> Storefront(st, query, s, a, grids.getOrPut(k) { LazyGridState() }, clearSearchFocus = openGame != null, onQuery = { query = it }, onOpen = { open(it) })
                             }
                           }
@@ -1031,6 +1033,8 @@ internal fun storePalette(base: Palette, store: Store?): Palette {
         Store.UBISOFT -> Color(0xFF2E7DFF) to Color(0xFF1A5BD6)
         Store.EA -> Color(0xFFFF4747) to Color(0xFFE03030)
         Store.ROCKSTAR -> Color(0xFFFCAF17) to Color(0xFFD98E00)
+        Store.WOWINFINITE -> Color(0xFFFF9E1A) to Color(0xFFD97B00)
+// DD-WOW store-palette
         null -> return base
     }
     val on = if (accent.luminance() > 0.18f) Color(0xFF0B0B0D) else Color.White

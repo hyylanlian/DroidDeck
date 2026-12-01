@@ -91,6 +91,9 @@ object WinCompSources {
     }
 
     fun forGame(context: Context, game: Library.SteamGame): List<Finding> {
+        // The ARM64 client needs no Windows runtime components; the helper never runs their installers.
+        if (game.source == Store.WOWINFINITE.id) return emptyList()
+// DD-WOW wincomp-skip
         val folder = game.gameFiles
         val out = ArrayList<Finding>()
         val store = Store.byId(game.source)

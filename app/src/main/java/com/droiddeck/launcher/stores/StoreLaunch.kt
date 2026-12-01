@@ -205,6 +205,11 @@ object StoreLaunch {
     }
 
     fun prepare(context: Context, game: Library.SteamGame, onReady: () -> Unit) {
+        if (game.source == Store.WOWINFINITE.id) {
+            com.droiddeck.launcher.wow.WoWLaunch.prepare(context, game, onReady)
+            return
+        }
+// DD-WOW launch-hook
         val store = Store.byId(game.source)
         val id = game.storeId
         if (store == null || id == null) { onReady(); return }

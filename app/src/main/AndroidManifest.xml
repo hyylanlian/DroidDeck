@@ -275,6 +275,14 @@
             android:theme="@style/AppTheme" />
 
         <activity
+            android:name=".wow.WoWLoginActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="user"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation|uiMode"
+            android:theme="@style/AppTheme" />
+<!-- DD-WOW manifest-login -->
+        <activity
             android:name=".agent.AgentStartActivity"
             android:exported="true"
             android:excludeFromRecents="true"
