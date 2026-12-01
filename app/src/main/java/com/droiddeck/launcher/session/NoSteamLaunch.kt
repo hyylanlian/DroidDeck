@@ -20,11 +20,15 @@ object NoSteamLaunch {
         else -> null
     }?.takeIf { it.isNotEmpty() && GameEnvironment.validScope(it) }
 
+// DD-WOW nosteam-config
     fun enabled(config: GameEnvironment.Config, game: Library.SteamGame): Boolean =
-        scope(game)?.let { GameEnvironment.gameNoSteam(config, it) } == true
+        game.source == com.droiddeck.launcher.stores.Store.WOWINFINITE.id ||
+            scope(game)?.let { GameEnvironment.gameNoSteam(config, it) } == true
 
+// DD-WOW nosteam-context
     fun enabled(context: Context, game: Library.SteamGame): Boolean =
-        scope(game) != null && runCatching { enabled(GameEnvironmentStore.read(context), game) }.getOrDefault(false)
+        game.source == com.droiddeck.launcher.stores.Store.WOWINFINITE.id ||
+            (scope(game) != null && runCatching { enabled(GameEnvironmentStore.read(context), game) }.getOrDefault(false))
 
     fun enabled(context: Context, appId: Long): Boolean = runCatching {
         GameEnvironment.gameNoSteam(GameEnvironmentStore.read(context), (appId and 0xFFFFFFFFL).toString())
@@ -58,7 +62,11 @@ object NoSteamLaunch {
         game.library == Library.EPIC_LAUNCHER -> Command(EPIC, listOf("run"), game.name)
         viaBattleNet(game) ->
             game.storeId?.let(com.droiddeck.launcher.runtime.BattleNet::title)?.let { Command(BATTLENET, listOf("launch", it.code), game.name) }
-        game.library == Library.ADDED -> added?.let { a -> a.steamAppId?.let { Command(PROTON_RUN, listOf("--app", it.toString()), a.name) } ?: addedCommand(a) }
+// DD-WOW nosteam-command
+        game.library == Library.ADDED -> added?.let { a ->
+            if (game.source == com.droiddeck.launcher.stores.Store.WOWINFINITE.id) addedCommand(a)
+            else a.steamAppId?.let { Command(PROTON_RUN, listOf("--app", it.toString()), a.name) } ?: addedCommand(a)
+        }
         game.appId > 0 -> Command(PROTON_RUN, listOf("--app", game.appId.toString()), game.name)
         else -> null
     }
