@@ -64,8 +64,11 @@ object SessionArtifacts {
         }
     }
 
+// DD-WOW wow-session-artifacts
     private fun collectNow(context: Context, dir: File, reason: String, steamArch: String?) {
         try {
+            // The store's helper and the game's own Wine/DXVK output, so a session zip explains a failed launch.
+            com.droiddeck.launcher.wow.WoWArtifacts.copyInto(context, dir)
             val wayland = File(dir, "wayland.log")
             if (!wayland.exists()) {
                 WaylandCompositor.currentLogFile()?.takeIf { it.isFile }?.let { src ->
