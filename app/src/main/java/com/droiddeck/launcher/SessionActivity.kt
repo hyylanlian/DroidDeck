@@ -1019,7 +1019,20 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
             val program = intent.getStringExtra(SessionService.EXTRA_PROGRAM)
             val protonUser = (intent.getStringExtra(SessionService.EXTRA_MODE) ?: SessionService.MODE_STEAM) == SessionService.MODE_STEAM ||
                 program == com.droiddeck.launcher.runtime.BattleNet.PROGRAM || program == com.droiddeck.launcher.session.NoSteamLaunch.PROTON_RUN
-            val needProton = protonUser && com.droiddeck.launcher.runtime.DesktopCatalog.protonSeedNeeded(this)
+// DD-WOW bionic-seed-skip
+            // 魔兽无限服 picks its own Proton (DroidDeck-Bionic): when that pick is installed this launch execs it
+            // directly, so the 398 MB seed Proton is not needed for this store.
+            val pickedProton = if (protonUser && program == com.droiddeck.launcher.session.NoSteamLaunch.PROTON_RUN) {
+                intent.getStringExtra(SessionService.EXTRA_GAME_ID)
+                    ?.takeIf { com.droiddeck.launcher.core.GameEnvironment.validScope(it) }
+                    ?.let { gameScope ->
+                        com.droiddeck.launcher.session.ProtonDefault.gameSelectedId(
+                            this, gameScope, com.droiddeck.launcher.session.ComponentsManager.protons(this),
+                        )
+                    }
+            } else null
+            val needProton = protonUser && pickedProton == null &&
+                com.droiddeck.launcher.runtime.DesktopCatalog.protonSeedNeeded(this)
             if (needRuntime || needResume || needDesktop || needProton) installThenStart(needRuntime, needDesktop, needProton, needResume)
         }
         hud = DroidDeckHudHost(this)
