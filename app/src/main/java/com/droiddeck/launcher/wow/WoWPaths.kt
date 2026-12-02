@@ -22,6 +22,8 @@ object WoWPaths {
      */
     const val HELPER_PACKED = "wow-session-bridge.bin"
 
+    /** The pure-ARM64 DXVK is embedded in the helper (dxvk_blob.S), not shipped as an APK asset. */
+
     const val LOGIN = "wow-login.txt"
     const val IDENTITY = "wow-identity.txt"
     const val LOG = "wow-bridge.log"
