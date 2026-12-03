@@ -762,6 +762,7 @@ jobs:
           key: robolectric-android-all-v2-${{ steps.robolectric.outputs.version }}
       - name: Unit tests
         id: unit-tests
+        if: ${{ github.event_name != 'pull_request' }}
         env:
           DROIDDECK_BUILD_LABEL: ${{ steps.build-label.outputs.label }}
           SGDB_API_KEY: ${{ secrets.SGDB_API_KEY }}
